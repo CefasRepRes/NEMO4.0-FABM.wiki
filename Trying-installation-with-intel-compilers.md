@@ -40,33 +40,27 @@ Perform a clean compile to remove any old build files:
 ```
 Full compilation:
 ```
-./makenemo -n $CFG -r $REF -m $ARCH -j 4
-
-You are installing a new configuration newconfig from AMM7_FABM with sub-components:  OCE TOP
-Creating newconfig/WORK = OCE TOP for newconfig
-MY_SRC directory is : newconfig/MY_SRC
-cat: /gpfs/home/uck09rvu/git/NEMO4.0-FABM/mk/cpp.history: No such file or directory
-Build command started on Wed Jul 13 16:03:20 2022.
-->Parse configuration: start
-Config file (bld): /gpfs/home/uck09rvu/git/NEMO4.0-FABM/mk/bldxag.cfg
-Config file (bld): /gpfs/home/uck09rvu/git/NEMO4.0-FABM/mk/arch_nemo.fcm
-WARNING: /gpfs/home/uck09rvu/git/NEMO4.0-FABM/mk/arch_nemo.fcm: LINE 51:
-         %OASIS_HOME: cyclic dependency, variable not expanded
-Config file (bld): /gpfs/home/uck09rvu/git/NEMO4.0-FABM/mk/cpp.fcm
-->Parse configuration: 1 second
-->Setup destination: start
-Destination: uck09rvu@c0003.hpc.private:/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD
-Make directory: /gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/cfg
-->Setup destination: 0 second
-->Setup build: start
-->Setup build: 0 second
-->Pre-process: start
-No. of files scanned for PP dependency: 378
-par_fabm.F90:4:0: fatal error: fabm_version.h: No such file or directory
- #  include "fabm_version.h"
- ^
-compilation terminated.
-cpp -P -E -traditional-cpp -Dkey_mpp_mpi -Dkey_nosignedzero -Dkey_iomput -Dkey_top -Dkey_fabm -I/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/inc par_fabm.F90 failed (1) at /gpfs/home/uck09rvu/git/NEMO4.0-FABM/ext/FCM/bin/../lib/Fcm/BuildSrc.pm line 741.
+[@c0003 NEMO4.0-FABM]$ ./makenemo -n $CFG -r $REF -m $ARCH -j 4
+(...)
+mpifort -o trdtrc.o -I/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/inc -J/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/inc -r8 -i4 -init=zero -init=arrays -traceback -debug  minimal -debug inline-debug-info -O2 -fp-model consistent -I/gpfs/software/ada/netcdf/4.7.4/openmpi/intel-2020-4-cefas/include -I/gpfs/software/ada/hdf5/1.10.6/openmpi/intel-2020-4-cefas/include -I/gpfs/home/uck09rvu/git/xios-2.5/inc -c /gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/ppsrc/nemo/trdtrc.f90
+/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/ppsrc/nemo/par_fabm.f90(14): error #7002: Error in opening the compiled module file.  Check INCLUDE paths.   [FABM]
+   USE fabm
+-------^
+/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/ppsrc/nemo/par_fabm.f90(24): error #6457: This derived type name has not been declared.   [TYPE_FABM_MODEL]
+   CLASS (type_fabm_model), POINTER :: model !FABM model instance
+----------^
+ifort: command line warning #10006: ignoring unknown option '-J/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/inc'
+compilation aborted for /gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/ppsrc/nemo/par_fabm.f90 (code 1)
+fcm_internal compile failed (256)
+gmake: *** [par_fabm.o] Error 1
+gmake: *** Waiting for unfinished jobs....
+ifort: command line warning #10006: ignoring unknown option '-J/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/inc'
+ifort: command line warning #10006: ignoring unknown option '-J/gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/inc'
+gmake -f /gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig/BLD/Makefile -j 4 all failed (2) at /gpfs/home/uck09rvu/git/NEMO4.0-FABM/ext/FCM/bin/../lib/Fcm/Build.pm line 597.
+->Make: 1 second
+->TOTAL: 6 seconds
+Build failed on Wed Jul 13 17:08:09 2022.
 /gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs
+[@c0003 NEMO4.0-FABM]$
 
 ```
