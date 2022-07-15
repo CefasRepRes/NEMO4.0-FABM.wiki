@@ -1,7 +1,13 @@
 
 
-## Install xios
+## Install xios 2.5
+Following instructions here: https://github.com/CefasRepRes/xios-2.5
 
+In brief:
+```
+source add_mod_ada.sh
+./make_xios --job 8 --arch UEAADA_INTEL
+```
 
 ## Install FABM
 Following
