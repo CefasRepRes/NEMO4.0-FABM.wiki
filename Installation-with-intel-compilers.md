@@ -5,7 +5,6 @@ Following instructions here: https://github.com/CefasRepRes/xios-2.5
 
 In brief:
 ```
-source add_mod_ada.sh
 ./make_xios --job 8 --arch UEAADA_INTEL
 ```
 
@@ -14,6 +13,7 @@ Following
 https://github.com/fabm-model/fabm/wiki/Building-and-installing
 
 ```
+source ~/git/NEMO4.0-FABM/add_mod_ada_intel.sh
 cmake /gpfs/home/uck09rvu/git/fabm -DFABM_HOST=nemo
 make
 make install
@@ -50,6 +50,12 @@ export NEMO_HOME=/gpfs/home/uck09rvu/git/NEMO4.0-FABM
 ARCH="UEAADA_INTEL"
 CFG="newconfig2"
 REF="AMM7_FABM"
+```
+
+
+Load OS modules and set environment variables
+```
+source ./add_mod_ada_intel.sh
 ```
 
 Initialise compile directory with a dry-run compile. This step allows you to check that you are creating what you expect, and to make changes to the cpp file and MY_SRC directory if different from the reference configuration
