@@ -1,71 +1,62 @@
-
+NB. All components should be compiled on the nodes where the model is intended to run. 
 
 ## Install xios 2.5
 Following instructions here: https://github.com/CefasRepRes/xios-2.5
 
-In brief:
+In brief, the following command is submitted to the relevant nodes, using `run_make.sbatch`:
 ```
 ./make_xios --job 8 --arch UEAADA_INTEL
 ```
 
 ## Install FABM
-Following
-https://github.com/fabm-model/fabm/wiki/Building-and-installing
+FABM can be sourced from the following repository: https://github.com/fabm-model/fabm/
 
+From instructions provided [here](https://github.com/fabm-model/fabm/wiki/Building-and-installing), the key steps to follow are:
+
+1. Create a build directory, e.g., `$HOME/local/fabm`
+
+2. Run the compilation within the build directory, on the required nodes where NEMO will run. 
+
+This can be achieved with the script [make_fabm.sbatch](https://github.com/CefasRepRes/NEMO4.0-FABM/make_fabm.sbatch), which contains:  
 ```
-source ~/git/NEMO4.0-FABM/add_mod_ada_intel.sh
-cmake /gpfs/home/uck09rvu/git/fabm -DFABM_HOST=nemo
+source <path-to-NEMO>/add_mod_ada_intel.sh
+cmake <path-to-FABM-source> -DFABM_HOST=nemo
 make
 make install
 ```
-Installs in `$HOME/local/fabm/nemo/`
-
+This example installs in `$HOME/local/fabm/nemo/`, with `add_mod_ada_intel.sh` defining paths to the FABM and NEMO build locations. 
 
 ## Install NEMO-FABM
-Following
-https://github.com/pmlmodelling/NEMO4.0-FABM/wiki/Example-Compilation
+Following https://github.com/pmlmodelling/NEMO4.0-FABM/wiki/Example-Compilation, 
+
 But with the following changes:
-* create arch/UEA/arch-UEAADA_INTEL.fcm based on one of PML's arch for FABM (the other fcm files are not prepared for FABM).
-* modify add_mod_ada_intel.sh with modules and environment variables
-* modify FC_MODSEARCH in ext/FCM/lib/Fcm/Config.pm to avoid the use of -J for modules, which is specific to gfortran.
+* create `arch/UEA/arch-UEAADA_INTEL.fcm` based on one of PML's arch for FABM (the other fcm files are not prepared for FABM).
+* modify `add_mod_ada_intel.sh` with modules and environment variables
+* modify `FC_MODSEARCH` in `ext/FCM/lib/Fcm/Config.pm` to avoid the use of `-J` for modules, which is specific to gfortran.
 
-
-In add_mod_ada_intel.sh
+To compile on UEA HPC, use: 
 ```
-source /etc/profile.d/modules.sh
-module purge
-
-module load git/2.27.0
-module load cmake/3.16.5
-module add intel/2020-4
-module add netcdf/4.7.4/parallel/intel-2020-4-openmpi-cefas
-module add hdf5/1.10.6/intel-2020-4-openmpi-cefas
-module add mpi/openmpi/4.0.4/intel/ib-intel-2020-4-cefas
-
-#export FABM_HOME=/gpfs/home/uck09rvu/git/fabm
-export FABM_HOME=/gpfs/home/uck09rvu/local/fabm/nemo/
-export XIOS_HOME=/gpfs/home/uck09rvu/git/xios-2.5
-export NEMO_HOME=/gpfs/home/uck09rvu/git/NEMO4.0-FABM
-
-ARCH="UEAADA_INTEL"
-CFG="newconfig2"
-REF="AMM7_FABM"
+sbatch make_nemo.sbatch
 ```
 
+The required modules and paths to FABM, XIOS and NEMO are sourced from [`add_mod_ada_intel.sh`](https://github.com/CefasRepRes/NEMO4.0-FABM/add_mod_ada_intel.sh), and should be updated to match the relevant local installation paths. 
 
-Load OS modules and set environment variables
-```
-source ./add_mod_ada_intel.sh
-```
+Within here, three variables are also used: `ARCH`, `CFG` and `REF`. 
+
+ARCH defines the relevant HPC configurations in use, e.g. UEAADA_INTEL, however, CFG and REF define the NEMO configuration and will require updating for the run of interest (e.g., AMM12, AMM7 or AMM15). 
+
+### Testing compilation
 
 Initialise compile directory with a dry-run compile. This step allows you to check that you are creating what you expect, and to make changes to the cpp file and MY_SRC directory if different from the reference configuration
 ```
 printf 'y\nn\nn\ny\nn\nn\nn\nn\n' |./makenemo -n $CFG -r $REF -m $ARCH -j 0
 ```
+
 Perform a clean compile to remove any old build files:
 ```
 ./makenemo -n $CFG -r $REF -m $ARCH -j 4 clean
 ```
+
 Full compilation:
 ```
 [@c0003 NEMO4.0-FABM]$ ./makenemo -n $CFG -r $REF -m $ARCH -j 4
@@ -78,3 +69,5 @@ mpifort -o nemo.exe /gpfs/home/uck09rvu/git/NEMO4.0-FABM/cfgs/newconfig2/BLD/obj
 ->TOTAL: 163 seconds
 Build command finished on Fri Jul 15 10:31:46 2022.
 ```
+
+NB. Once confident the above works, make sure to compile on the correct nodes using `make_nemo.sbatch`.
