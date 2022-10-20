@@ -24,7 +24,12 @@ cmake <path-to-FABM-source> -DFABM_HOST=nemo
 make
 make install
 ```
-This example installs in `$HOME/local/fabm/nemo/`, with `add_mod_ada_intel.sh` defining paths to the FABM and NEMO build locations. 
+This example installs in `$HOME/local/fabm/nemo/`, with `add_mod_ada_intel.sh` defining the modules and path to the NEMO source. 
+
+NB. The default FABM installation path is `$HOME/local/fabm`. To install in a different path, e.g., `FABM_HOME` (specified in `add_mod_ada_intel.sh`), then update the cmake command as follows: 
+```
+cmake <path-to-FABM-source> -DCMAKE_INSTALL_PREFIX=<path-to-FABM-build> -DFABM_HOST=nemo
+```
 
 ## Install NEMO-FABM
 Following https://github.com/pmlmodelling/NEMO4.0-FABM/wiki/Example-Compilation, 
