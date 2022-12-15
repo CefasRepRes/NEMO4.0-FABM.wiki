@@ -23,7 +23,7 @@ NB. NEMO makes use of both FABM (for coupling) and XIOS (for input/output). Both
 
 To run NEMO, you need a number of different input files. 
 
-For the AMM7 reference case here, files have been obtained from PML, and are available here: 
+For the AMM7 reference case here, files have been obtained from PML, and are available here: /gpfs/data/cefas-shared/ 
 
 
 
