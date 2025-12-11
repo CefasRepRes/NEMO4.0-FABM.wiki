@@ -42,14 +42,9 @@ cmake <path-to-FABM-source> -DCMAKE_INSTALL_PREFIX=<path-to-FABM-build> -DFABM_H
 ## Install NEMO-FABM
 Following https://github.com/pmlmodelling/NEMO4.0-FABM/wiki/Example-Compilation, 
 
-But with the following changes:
-* create `arch/UEA/arch-UEAHALI_GCC.fcm` based on one of PML's arch for FABM (the other fcm files are not prepared for FABM).
-* modify `add_mod_hali_gcc.sh` with modules and environment variables
-* modify `FC_MODSEARCH` in `ext/FCM/lib/Fcm/Config.pm` to avoid the use of `-J` for modules, which is specific to gfortran.
-
-To compile on UEA HPC, use: 
+To compile on use: 
 ```
-sbatch make_nemo.sbatch
+sbatch make_nemo_hali_gcc.sbatch
 ```
 
 The required modules and paths to FABM, XIOS and NEMO are sourced from [`add_mod_hali_gcc.sh`](https://github.com/CefasRepRes/NEMO4.0-FABM/add_mod_hali_gcc.sh), and should be updated to match the relevant local installation paths. 
