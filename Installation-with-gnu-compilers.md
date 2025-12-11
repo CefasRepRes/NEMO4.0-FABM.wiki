@@ -5,7 +5,13 @@ NB. All components should be compiled on the nodes where the model is intended t
 ## Install xios 2.5
 Following instructions here: https://github.com/CefasRepRes/xios-2.5
 
-In brief, the following command is submitted to the relevant nodes, using `run_make.sbatch`:
+```
+git clone https://github.com/CefasRepRes/xios-2.5.git
+cd xios-2.5
+sbatch run_make_hali_gcc.sbatch
+```
+
+With this, the following command is submitted to the relevant nodes:
 ```
 ./make_xios --job 8 --arch UEAHALI_GCC
 ```
