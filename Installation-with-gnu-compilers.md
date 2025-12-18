@@ -40,9 +40,16 @@ cmake <path-to-FABM-source> -DCMAKE_INSTALL_PREFIX=<path-to-FABM-build> -DFABM_H
 ```
 
 ## Install NEMO-FABM
-Following https://github.com/pmlmodelling/NEMO4.0-FABM/wiki/Example-Compilation, 
+Following https://github.com/pmlmodelling/NEMO4.0-FABM/wiki/Example-Compilation
 
-To compile on use: 
+Requires the existence of ERSEM code files. We use a fork from PML's repository, kept at https://github.com/CefasRepRes/ersem.
+A local copy exists on Hali and is declared in the `add_mod_hali_intel.sh`:
+
+```
+export ERSEM_HOME=/gpfs/data/cefas-shared/NEMO-benchmark-cfg/code/ersem
+```
+
+To compile on Hali use: 
 ```
 sbatch make_nemo_hali_gcc.sbatch
 ```
