@@ -1,5 +1,11 @@
 NB. All components should be compiled on the nodes where the model is intended to run. 
 
+| Components  |
+|---|
+| https://github.com/CefasRepRes/xios-2.5     |
+| https://github.com/fabm-model/fabm          |
+| https://github.com/CefasRepRes/NEMO4.0-FABM |
+
 ## Install xios 2.5
 Following instructions here: https://github.com/CefasRepRes/xios-2.5
 
